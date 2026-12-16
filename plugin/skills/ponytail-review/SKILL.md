@@ -19,7 +19,8 @@ This is a report the user asked for, so give it in full.
   link, or files. Nothing named: the uncommitted changes, or the last commit
   if there are none.
 - Read the diff, then the code it touches: callers of every changed function,
-  the functions it calls, the tests, the README.
+  the functions it calls, the tests, the README and the project's own rules
+  (AGENTS.md, CLAUDE.md, CONTRIBUTING).
 - Trace the real flow: where data comes in, what is stored, what goes out.
 - A change can break code it does not touch. When a signature, return value
   or behavior changes, grep every caller.
@@ -64,6 +65,8 @@ This is a report the user asked for, so give it in full.
   empty, the code really is unused.
 - A shortcut marked with a `shortcut:` (or older `ponytail:`) comment that names its limit is a
   decision, not a finding, unless the expected load already crosses it.
+- Code that follows the project's own rules is not a finding, even where
+  these defaults differ.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never
   add layers, frameworks or config the problem does not need.
 - No style taste, no "consider", no vague worries.

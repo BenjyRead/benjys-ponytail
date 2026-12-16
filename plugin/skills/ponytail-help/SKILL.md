@@ -44,6 +44,16 @@ The band above the prompt shows the level (`● ultra`); click it to step to the
 `/ponytail band` hides it, the same command brings it back.
 `/ponytail band on` and `/ponytail band off` set it directly. The level stays.
 
+## Per-project override
+
+Ponytail's rules are defaults: a project's own AGENTS.md, CLAUDE.md or
+CONTRIBUTING wins wherever it says otherwise. To set the level for one
+project, put this in its `.claude/settings.json`:
+
+```json
+{ "env": { "PONYTAIL_DEFAULT_MODE": "off" } }
+```
+
 ## Configure Default Mode
 
 Default mode = `full`, auto-active every session. Change it:

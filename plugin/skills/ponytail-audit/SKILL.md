@@ -17,7 +17,8 @@ tested and fixed later. This is a report the user asked for, so give it in full.
 
 - Audit what the user names: a folder, a package, or the whole repo.
   Nothing named: the whole repo.
-- Read the README, the deploy and build config, the dependency list, the
+- Read the README, the project's own rules (AGENTS.md, CLAUDE.md,
+  CONTRIBUTING), the deploy and build config, the dependency list, the
   entry points (main, routes, handlers, jobs, CLI commands) and the tests.
 - Find the expected load: one person running a script, or many users and
   processes at once. Judge scale against that, and say which load you assumed.
@@ -62,6 +63,8 @@ tested and fixed later. This is a report the user asked for, so give it in full.
   fixtures, config, and string or dynamic references.
 - A shortcut marked with a `shortcut:` (or older `ponytail:`) comment that names its limit is a
   decision, not a finding, unless the expected load already crosses it.
+- Code that follows the project's own rules is not a finding, even where
+  these defaults differ.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never
   add layers, frameworks or config the problem does not need.
 - No style taste, no "consider", no vague worries.
