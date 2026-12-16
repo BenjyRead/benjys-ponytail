@@ -1,0 +1,13 @@
+{
+  "name": "benjys-ponytail",
+  "version": "0.1.0",
+  "description": "Lazy senior dev mode as a global default: the smallest change that fully solves the task. A project's own instructions override it. Based on DietrichGebert/ponytail 5.4.0.",
+  "author": {
+    "name": "Benjamin Read"
+  },
+  "hooks": [
+    "./hooks/claude-codex-hooks.json",
+    "./hooks/claude-band.json"
+  ],
+  "types": "./hooks/band/types.d.ts"
+}

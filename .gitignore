@@ -1,3 +1,4 @@
-# Claude Code writes these when it loads the band's hooks module from this folder
-.claude-plugin/types/
+# Claude Code writes these when it loads the band's hooks module from the plugin folder
+plugin/.claude-plugin/types/
+plugin/tsconfig.json
 /tsconfig.json

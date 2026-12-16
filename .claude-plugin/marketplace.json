@@ -1,0 +1,13 @@
+{
+  "name": "benjys-ponytail",
+  "owner": {
+    "name": "Benjamin Read"
+  },
+  "plugins": [
+    {
+      "name": "benjys-ponytail",
+      "source": "./plugin",
+      "description": "Lazy senior dev mode as a global default: the smallest change that fully solves the task. A project's own instructions override it."
+    }
+  ]
+}
