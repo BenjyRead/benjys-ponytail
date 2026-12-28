@@ -74,3 +74,17 @@ To turn ponytail off for a single project, add this to that project's `.claude/s
 ```json
 { "env": { "PONYTAIL_DEFAULT_MODE": "off" } }
 ```
+
+## How it works
+
+Read `skills/ponytail/SKILL.md`, its a short read and thats literally the instructions I'm giving to the AI agent. Essentially its just a rigourous set of checks to encourage the LLM to write less code. These instructions are automatically propagated to every subagent aswell (`plugin/hooks/subagent.sh`, `ponytail-hooks.json`).
+
+## FAQ
+
+**Does it need a config file?**
+No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
+
+**Why does it write `shortcut:` comments?**
+They mark a deliberate shortcut and when to revisit it, and `/ponytail-debt` collects them into a ledger. Want another word, or none? Say so in your project's `CLAUDE.md` or `AGENTS.md`, then run `/ponytail-debt <your word>`.
+
+
