@@ -2,3 +2,6 @@
 plugin/.claude-plugin/types/
 plugin/tsconfig.json
 /tsconfig.json
+
+# Understand Anything knowledge graph output
+.ua/

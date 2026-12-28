@@ -7,8 +7,8 @@ const path = require('path');
 const { getClaudeDir, getDefaultMode, isDeactivationCommand, writeDefaultMode } = require('./ponytail-config');
 const { clearMode, readMode, setMode, writeHookOutput } = require('./ponytail-runtime');
 
-// Every form the level skill can be typed in: bare, plugin-namespaced, or upstream's namespace.
-const COMMANDS = ['/ponytail', '/benjys-ponytail:ponytail', '/ponytail:ponytail'];
+// Every form the level skill can be typed in: bare or plugin-namespaced.
+const COMMANDS = ['/ponytail', '/benjys-ponytail:ponytail'];
 
 let input = '';
 let done = false;

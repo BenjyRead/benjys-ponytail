@@ -14,49 +14,20 @@ const path = require('path');
 const os = require('os');
 
 const DEFAULT_MODE = 'full';
-const VALID_MODES = ['off', 'lite', 'full', 'ultra', 'review'];
-const RUNTIME_MODES = ['off', 'lite', 'full', 'ultra'];
+const MODES = ['off', 'lite', 'full', 'ultra'];
 
 function normalizeMode(mode) {
   if (typeof mode !== 'string') return null;
   const normalized = mode.trim().toLowerCase();
-  return RUNTIME_MODES.includes(normalized) ? normalized : null;
+  return MODES.includes(normalized) ? normalized : null;
 }
 
-function normalizeConfigMode(mode) {
-  if (typeof mode !== 'string') return null;
-  const normalized = mode.trim().toLowerCase();
-  return VALID_MODES.includes(normalized) ? normalized : null;
-}
-
-function normalizePersistedMode(mode) {
-  return normalizeMode(mode) || normalizeConfigMode(mode);
-}
-
-// The flag holds one mode, with room for whitespace from older writers.
-const MAX_MODE_BYTES = 64;
-
+// Only a known mode counts: callers echo the value into the model's context.
 function readModeFlag(file) {
-  let fd;
   try {
-    const entry = fs.lstatSync(file, { bigint: true });
-    if (!entry.isFile() || entry.size > MAX_MODE_BYTES) return null;
-    fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK | fs.constants.O_NOFOLLOW);
-    const opened = fs.fstatSync(fd, { bigint: true });
-    if (!opened.isFile() || opened.size > MAX_MODE_BYTES) return null;
-    // Windows has no O_NOFOLLOW. A concurrent rename can publish a new regular flag.
-    if (!fs.constants.O_NOFOLLOW) {
-      const matches = stat => stat.isFile() && stat.dev === opened.dev && stat.ino === opened.ino;
-      if (!matches(entry) && !matches(fs.lstatSync(file, { bigint: true }))) return null;
-    }
-    const bytes = Buffer.alloc(MAX_MODE_BYTES + 1);
-    const count = fs.readSync(fd, bytes, 0, bytes.length, 0);
-    if (count > MAX_MODE_BYTES || BigInt(count) !== opened.size) return null;
-    return normalizePersistedMode(bytes.toString('utf8', 0, count));
+    return normalizeMode(fs.readFileSync(file, 'utf8'));
   } catch (_) {
     return null;
-  } finally {
-    if (fd !== undefined) fs.closeSync(fd);
   }
 }
 
@@ -107,10 +78,8 @@ function getClaudeDir() {
 }
 
 function getDefaultMode() {
-  // 1. Environment variable (highest priority)
-  // ponytail: a default must be a runtime level (off/lite/full/ultra); review is
-  // a session-only mode, never a valid default (#377). Normalize here so values
-  // with whitespace or mixed casing still resolve correctly.
+  // 1. Environment variable (highest priority). Normalized so whitespace or
+  // mixed casing still resolve.
   const envMode = normalizeMode(process.env.PONYTAIL_DEFAULT_MODE);
   if (envMode) {
     return envMode;
@@ -196,7 +165,6 @@ function replaceableConfigStat(file) {
 }
 
 function writeDefaultMode(mode) {
-  // ponytail: only a runtime level can be a default; review is session-only (#377).
   const normalized = normalizeMode(mode);
   if (!normalized) return null;
 
@@ -241,15 +209,11 @@ function writeDefaultMode(mode) {
 
 module.exports = {
   DEFAULT_MODE,
-  VALID_MODES,
-  RUNTIME_MODES,
   getDefaultMode,
   getConfigDir,
   getConfigPath,
   getClaudeDir,
   normalizeMode,
-  normalizeConfigMode,
-  normalizePersistedMode,
   readModeFlag,
   writeModeFlag,
   isDeactivationCommand,
