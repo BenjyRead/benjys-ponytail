@@ -10,13 +10,13 @@ We've all seen it, a simple website with 50k lines of code because a product man
 
 I have been really enjoying using this project in my own development, however there were 3 things that I wanted to change about it since it didn't work as well as it could have out of the box for my particular workflow.
 
-## 1. No Dependencies
+### 1. No Dependencies
 
 Given you have git (and therefore bash) and claude code, benjys-ponytail has no dependencies.
 
 I work at a cybersecurity company and we have a strict policy against installing dependencies on our workstations. This is a common practice in the industry, for many reasonable reasons (I wrote my university dissertation on supply chain attacks!). However, this can make it difficult to use some tools, such as NodeJS which ponytail requires.
 
-## 2. Less Opinionated
+### 2. Less Opinionated
 
 Ponytail (and really LLM skills in general) are just writeups of opinions. The reason why ponytail is so great is because it's opinions are agreed upon by many developers. However, every company, codebase etc has different opinions on how to do things. benjys-ponytail writes all of ponytails opinions as "reasonable defaults" that can be overridden by a projects/users own configurations (such as in a company codebases `CLAUDE.md`)
 
@@ -30,8 +30,47 @@ For instance (in `skills/ponytail/SKILL.md`):
   Active for the whole session until the user says "stop ponytail" or "normal mode". ...
 ```
 
-## 3. Much Leaner Codebase
+### 3. Much Leaner Codebase
 
 For a plugin focused on keeping code lean, the ponytail repo is quite bloated, filled with unnecessary marketing and UI features. benjys-ponytail is a much leaner codebase, with only the core functionality of ponytail and no fluff. This makes it easier to understand and modify for your own needs.
 
 What's left is only the skills for writing less code and the tools for checking code against them, plus a band to show and switch the level.
+
+## Installation
+
+All you need is Claude Code and bash (on Windows, Git Bash comes with git). Inside Claude Code run:
+
+```
+/plugin marketplace add BenjyRead/benjys-ponytail
+/plugin install benjys-ponytail@benjys-ponytail
+```
+
+Then restart Claude Code. You should see `● full` in the band above the prompt.
+
+## Usage (Features)
+
+Ponytail is on by default in every session at the `full` level. To switch levels:
+
+| Command | What it does |
+|---|---|
+| `/ponytail lite` | Builds what you asked for, and names a smaller option in one line |
+| `/ponytail full` | Writes the smallest complete change (the default) |
+| `/ponytail ultra` | Also questions the request and pushes back before building |
+| `/ponytail off` | Turns it off; you can also just say "stop ponytail" or "normal mode" |
+| `/ponytail default <level>` | Sets the level new sessions start at |
+| `/ponytail band` | Hides or shows the band |
+
+You can also click the above-chat UI band to cycle through the levels.
+
+There are also a few one-off skills:
+
+- `/ponytail-review`: reviews a diff for bugs, security issues and bloat
+- `/ponytail-audit`: the same, but for the whole repo
+- `/ponytail-debt`: lists every `shortcut:` comment ponytail left behind
+- `/ponytail-help`: a quick reference card
+
+To turn ponytail off for a single project, add this to that project's `.claude/settings.json`:
+
+```json
+{ "env": { "PONYTAIL_DEFAULT_MODE": "off" } }
+```
