@@ -1,6 +1,6 @@
 # benjys-ponytail
 
-My take on the extremely popular [ponytail project](https://github.com/dietrichgebert/ponytail) thats been going around over the last few months.
+My take on the extremely popular [ponytail project](https://github.com/dietrichgebert/ponytail) thats been going around over the last few months, which drastically reduces the amount of code LLMs output, and reduce the number of tokens they use.
 
 > You know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.
 
@@ -20,7 +20,7 @@ I work at a cybersecurity company and we have a strict policy against installing
 
 Ponytail (and really LLM skills in general) are just writeups of opinions. The reason why ponytail is so great is because it's opinions are agreed upon by many developers. However, every company, codebase etc has different opinions on how to do things. benjys-ponytail writes all of ponytails opinions as "reasonable defaults" that can be overridden by a projects/users own configurations (such as in a company codebases `CLAUDE.md`)
 
-For instance (in `skills/ponytail/SKILL.md`):
+For instance (in [`plugin/skills/ponytail/SKILL.md`](plugin/skills/ponytail/SKILL.md)):
 
 ```diff
   You are a lazy senior developer. The best code is the code never written. ...
@@ -38,7 +38,15 @@ What's left is only the skills for writing less code and the tools for checking 
 
 ## Installation
 
-All you need is Claude Code and bash (on Windows, Git Bash comes with git). Inside Claude Code run:
+All you need is Claude Code and bash (on Windows, Git Bash comes with git).
+
+If you have the original ponytail installed, remove it first, since both use the same files to store the level:
+
+```
+/plugin uninstall ponytail@ponytail
+```
+
+Then inside Claude Code run:
 
 ```
 /plugin marketplace add BenjyRead/benjys-ponytail
@@ -77,12 +85,12 @@ To turn ponytail off for a single project, add this to that project's `.claude/s
 
 ## How it works
 
-Read `skills/ponytail/SKILL.md`, its a short read and thats literally the instructions I'm giving to the AI agent. Essentially its just a rigourous set of checks to encourage the LLM to write less code. These instructions are automatically propagated to every subagent aswell (`plugin/hooks/subagent.sh`, `ponytail-hooks.json`).
+Read [`plugin/skills/ponytail/SKILL.md`](plugin/skills/ponytail/SKILL.md), its a short read and thats literally the instructions I'm giving to the AI agent. Essentially its just a rigourous set of checks to encourage the LLM to write less code. These instructions are automatically propagated to every subagent aswell (`plugin/hooks/subagent.sh`, `ponytail-hooks.json`).
 
 ## FAQ
 
 **Does it need a config file?**
-No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
+No. An optional `~/.config/ponytail/default` file (one word, e.g. `lite`, or set it with `/ponytail default <level>`) or the `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
 
 **Why does it write `shortcut:` comments?**
 They mark a deliberate shortcut and when to revisit it, and `/ponytail-debt` collects them into a ledger. Want another word, or none? Say so in your project's `CLAUDE.md` or `AGENTS.md`, then run `/ponytail-debt <your word>`.
