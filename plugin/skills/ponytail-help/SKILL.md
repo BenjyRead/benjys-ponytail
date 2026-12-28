@@ -63,12 +63,12 @@ Default mode = `full`, auto-active every session. Change it:
 export PONYTAIL_DEFAULT_MODE=ultra
 ```
 
-**Config file** (`~/.config/ponytail/config.json`), or `/ponytail default <level>`:
-```json
-{ "defaultMode": "lite" }
+**Config file** (`~/.config/ponytail/default`, one word), or `/ponytail default <level>`:
+```bash
+echo lite > ~/.config/ponytail/default
 ```
 
-Set `"off"` to disable auto-activation on session start, activate manually
+Set `off` to disable auto-activation on session start, activate manually
 with `/ponytail` when wanted.
 
 Resolution: env var > config file > `full`.

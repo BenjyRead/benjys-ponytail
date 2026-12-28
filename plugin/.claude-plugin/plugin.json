@@ -6,7 +6,7 @@
     "name": "Benjamin Read"
   },
   "hooks": [
-    "./hooks/claude-codex-hooks.json",
+    "./hooks/ponytail-hooks.json",
     "./hooks/claude-band.json"
   ],
   "types": "./hooks/band/types.d.ts"

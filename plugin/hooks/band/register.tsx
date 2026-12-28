@@ -47,16 +47,13 @@ export const register: Register = (on) => {
         return next(e);
     }).catch(($, e, next) => next(e));
 
-    // /clear, /resume and /branch go on under another session id with no session.start.
-    on(
-        "command.run",
-        { command: ["clear", "resume", "branch"] },
-        async ($, e, next) => {
-            const result = await next(e);
-            await refresh($);
-            return result;
-        },
-    ).catch(($, e, next) => next(e));
+    // /clear, /resume, /branch and /compact have no session.start; refresh once the
+    // plugin's own SessionStart hook has written the new level, not before it.
+    on("classic.SessionStart", async ($, e, next) => {
+        const result = await next(e);
+        await refresh($);
+        return result;
+    }).catch(($, e, next) => next(e));
 
     on("ui.render", { component: "AbovePrompt" }, async ($, e, next) => {
         if (e.props.hasSurvey || (await bandHidden($))) return next(e);
